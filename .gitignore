@@ -8,7 +8,8 @@ npm-debug.log*
 .env
 .vercel
 *.tsbuildinfo
-next-env.d.ts# working files, made again by scripts/tent/render.sh
+next-env.d.ts
+# working files, made again by scripts/tent/render.sh
 /for-video
 /scripts/tent/screens
 __pycache__
