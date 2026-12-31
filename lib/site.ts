@@ -4,7 +4,8 @@ export const site = {
   full: "Rollin Gaming & Party",
   url: "https://rollin.example", // the real address goes here
   area: "Metro Vancouver",
-  bar: "Set-up, host and pack-down included.",
+  /** The lines that drift past at the very top. */
+  bar: ["Games by day, club by night", "Golf, cricket, hockey and soccer", "Set-up, host and pack-down included"],
   description: "A pop-up games room with golf, cricket, hockey and soccer on a big screen, that turns into a party with lights and music at night. We bring it to you, set it up and take it away.",
   /** Keeps Google away until the prices and contact details below are real. Set to true when the site opens. */
   live: false,
@@ -12,11 +13,8 @@ export const site = {
   contact: { whatsapp: "", email: "" },
 };
 
-/**
- * The two hero films, tall, 1080 by 1920. Each has three files in public/video: name-av1.mp4, name-hevc.mp4 and name.mp4.
- * Their first pictures are public/photos/day.jpg and night.jpg, shown until the film plays.
- */
-export const films = { day: "day-1", night: "night-1" };
+/** The hero film: day turns to night and back, tall, 1080 by 1920. Its first picture is public/photos/hero.jpg. See README. */
+export const film = "hero-1";
 
 export type Game = { slug: "golf" | "cricket" | "hockey" | "soccer" | "club"; name: string; line: string; alt: string };
 

@@ -54,7 +54,7 @@ export default function Board() {
         </dl>
       </div>
       <div ref={box} role="img" aria-label="An example scoreboard for closest to the pin, with five players in order" className="max-sm:-mx-5">
-        <div aria-hidden className="on-dark rounded-[2rem] bg-black p-5 max-sm:rounded-none max-sm:py-9 sm:p-8 lg:p-10">
+        <div aria-hidden className="on-dark bg-black p-5 max-sm:py-9 sm:p-8 lg:p-10">
           <div className="flex items-baseline justify-between gap-4 px-3">
             <p className="text-lg font-semibold">Closest to the pin</p>
             <p className="text-sm text-quiet">Example scores</p>
@@ -64,10 +64,10 @@ export default function Board() {
               const place = order.indexOf(name);
               return (
                 <li key={name} style={{ transform: `translateY(${place * 100}%)` }} className="absolute inset-x-0 top-0 h-1/5 py-1 transition-transform duration-700 ease-[cubic-bezier(.3,1.2,.4,1)]">
-                  <div key={name === last ? turn : "still"} className={`flex h-full items-center gap-4 rounded-2xl px-3 font-display text-[1.375rem] font-bold tracking-[-0.03em] lg:text-[1.875rem] ${name === last ? "fresh" : ""}`}>
+                  <div key={name === last ? turn : "still"} className={`flex h-full items-center shout gap-4 px-3 text-[1.875rem] lg:text-[2.5rem] ${name === last ? "fresh" : ""}`}>
                     <span className="w-8 tabular-nums opacity-45">{place + 1}</span>
                     <span className="flex-1">{name}</span>
-                    <span className="tabular-nums">{scores[name].toFixed(1)} m</span>
+                    <span className="normal-case tabular-nums">{scores[name].toFixed(1)} m</span>
                   </div>
                 </li>
               );

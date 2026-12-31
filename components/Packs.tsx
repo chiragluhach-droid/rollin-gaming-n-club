@@ -15,7 +15,7 @@ export default function Packs() {
         {packs.map((p) => (
           <li key={p.slug} className="grid gap-y-5 py-9 sm:grid-cols-[1fr_1fr] sm:gap-x-10 lg:grid-cols-[4fr_4fr_auto] lg:items-center lg:gap-x-14 lg:py-12">
             <div>
-              <h3 className="font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] lg:text-[3.5rem]">{p.name}</h3>
+              <h3 className="shout text-[3.5rem] lg:text-[5.5rem]">{p.name}</h3>
               <p className="mt-3 text-lg text-quiet">{p.line}</p>
             </div>
             <ul className="space-y-1.5 text-[1.0625rem] leading-snug lg:text-lg">
@@ -25,7 +25,7 @@ export default function Packs() {
             </ul>
             <div className="flex items-center justify-between gap-6 sm:col-span-2 lg:col-span-1 lg:gap-10">
               <p>
-                <span className="block font-display text-[2rem] font-bold leading-none tracking-[-0.03em]">{money(p.price)}</span>
+                <span className="shout block text-[2.75rem] lg:text-[3.5rem]">{money(p.price)}</span>
                 <span className="mt-2 block text-quiet">for {p.hours} hours</span>
               </p>
               <a href="#book" onClick={() => pick(p.slug)} aria-label={`Choose the ${p.name} package`} className="btn">

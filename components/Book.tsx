@@ -45,14 +45,14 @@ export default function Book() {
   return (
     <section id="book" aria-labelledby="book-title" className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[5fr_6fr] lg:gap-20 lg:py-32">
       <div>
-        <h2 id="book-title" className="h2 lg:text-[5rem]">
+        <h2 id="book-title" className="h2 lg:text-[7rem]">
           Is your date free?
         </h2>
         <p className="body mt-4 max-w-[30rem] lg:mt-6">Tell us the basics and we will reply with a yes or no and the full price. Asking costs nothing.</p>
       </div>
       {done ? (
-        <div ref={note} tabIndex={-1} role="status" className="self-start rounded-[2rem] p-7 ring-1 ring-inset ring-line focus:outline-none sm:p-10">
-          <p className="font-display text-3xl font-bold leading-tight tracking-[-0.03em]">{open ? "Nearly there" : "Booking opens soon"}</p>
+        <div ref={note} tabIndex={-1} role="status" className="self-start p-7 ring-1 ring-inset ring-line focus:outline-none sm:p-10">
+          <p className="shout text-[2.5rem]">{open ? "Nearly there" : "Booking opens soon"}</p>
           <p className="body mt-3">{open ? `Your message is ready${site.contact.whatsapp ? " in WhatsApp" : " in your email app"}. Press send there and we will get back to you.` : "This is a preview of the site, so nothing was sent."}</p>
           <button type="button" onClick={() => setDone(false)} className="btn btn-line mt-7">
             Back to the form

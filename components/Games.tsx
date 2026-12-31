@@ -19,10 +19,10 @@ export default function Games() {
       <ul className="mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
         {games.map((g) => (
           <li key={g.slug} className="w-[84%] shrink-0 snap-start">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem]">
+            <div className="relative aspect-[4/5] overflow-hidden">
               <Shot name={g.slug} alt={g.alt} sizes="84vw" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent" />
-              <h3 className="absolute bottom-5 left-5 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-white">{g.name}</h3>
+              <h3 className="shout absolute bottom-5 left-5 text-[4rem] text-white">{g.name}</h3>
             </div>
             <p className="mt-4 text-pretty pr-3 leading-relaxed text-quiet">{g.line}</p>
           </li>
@@ -34,13 +34,13 @@ export default function Games() {
           {games.map((g, i) => (
             <li key={g.slug}>
               <button type="button" aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} onFocus={() => setOn(i)} className="block w-full py-2 text-left lg:py-2.5">
-                <span className={`block font-display text-4xl font-extrabold leading-none tracking-[-0.04em] transition-opacity duration-300 lg:text-[4rem] ${i === on ? "" : "opacity-30"}`}>{g.name}</span>
+                <span className={`shout block text-[2.75rem] transition-opacity duration-300 lg:text-[5.5rem] ${i === on ? "" : "opacity-30"}`}>{g.name}</span>
               </button>
             </li>
           ))}
         </ul>
         <div>
-          <div className="relative aspect-video overflow-hidden rounded-[2rem]">
+          <div className="relative aspect-video overflow-hidden">
             {games.map((g, i) => (
               <div key={g.slug} aria-hidden={i !== on} className={`absolute inset-0 transition-opacity duration-500 ${i === on ? "" : "opacity-0"}`}>
                 <Shot name={g.slug} alt={g.alt} sizes="(max-width: 1440px) 60vw, 830px" />
