@@ -1,8 +1,8 @@
-import Board from "@/components/Board";
 import Book from "@/components/Book";
 import Games from "@/components/Games";
 import Hero from "@/components/Hero";
-import Night from "@/components/Night";
+import Inside from "@/components/Inside";
+import Occasions from "@/components/Occasions";
 import Packs from "@/components/Packs";
 import Questions from "@/components/Questions";
 import Steps from "@/components/Steps";
@@ -12,12 +12,12 @@ export default function Home() {
     <>
       <Hero />
       <Games />
-      <Board />
-      <Night />
+      <Inside />
+      <Occasions />
       <Steps />
       <Packs />
-      <Questions />
       <Book />
+      <Questions />
     </>
   );
 }

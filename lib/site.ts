@@ -19,29 +19,62 @@ export const film = "hero-1";
 export type Game = { slug: "golf" | "cricket" | "hockey" | "soccer" | "club"; name: string; line: string; alt: string };
 
 export const games: Game[] = [
-  { slug: "golf", name: "Golf", line: "Closest to the pin or longest drive. One swing each, so nobody waits long.", alt: "A golf ball on a tee inside the room, facing a fairway on the big screen" },
-  { slug: "cricket", name: "Cricket", line: "Swing hard and clear the rope. Most sixes wins.", alt: "A cricket bat and ball inside the room, facing a floodlit stadium on the big screen" },
-  { slug: "hockey", name: "Hockey", line: "A shootout with five pucks and one net.", alt: "A hockey stick and puck inside the room, facing a goal on the big screen" },
-  { slug: "soccer", name: "Soccer", line: "Penalties, best of five. Easy for kids, tense for adults.", alt: "A football inside the room, facing a goal on the big screen" },
-  { slug: "club", name: "Club", line: "Balls away, lights on. Music, karaoke and room to dance.", alt: "The room as a club, with pink and blue lights, a mirror ball and a microphone" },
+  { slug: "golf", name: "Golf", line: "Closest to the pin or longest drive. One swing each, so nobody waits long.", alt: "A man at the top of his swing on a turf mat, facing a sunny fairway on the big screen" },
+  { slug: "club", name: "Club", line: "Balls away, lights on. Music, karaoke and room to dance.", alt: "Friends dancing under a mirror ball in the lit-up Rollin room at night, with a DJ at the side" },
+  { slug: "cricket", name: "Cricket", line: "Swing hard and clear the rope. Most sixes wins.", alt: "A man hitting a cricket ball high towards a floodlit stadium on the big screen" },
+  { slug: "hockey", name: "Hockey", line: "A shootout with five pucks and one net.", alt: "A man shooting a puck at an open net on the big screen" },
+  { slug: "soccer", name: "Soccer", line: "Penalties, best of five. Easy for kids, tense for adults.", alt: "A man about to strike a football at the goal on the big screen" },
 ];
 
-export type Pack = { slug: string; name: string; price: number; hours: number; line: string; has: string[] };
+export type Pack = { slug: string; name: string; price: number; hours: number; line: string };
 
 export const packs: Pack[] = [
-  { slug: "play", name: "Play", price: 699, hours: 3, line: "Birthdays and backyards", has: ["All four ball games", "A host to run them", "Live scoreboard"] },
-  { slug: "party", name: "Party", price: 1099, hours: 4, line: "Games first, club after", has: ["Everything in Play", "Lights, sound and karaoke", "Clips of your best shots"] },
-  { slug: "company", name: "Company", price: 1499, hours: 4, line: "Teams, clients and staff parties", has: ["Everything in Party", "Your logo on the screen", "A tournament with prizes"] },
+  { slug: "play", name: "Play", price: 699, hours: 3, line: "Birthdays and backyards" },
+  { slug: "party", name: "Party", price: 1099, hours: 4, line: "Games first, club after" },
+  { slug: "company", name: "Company", price: 1499, hours: 4, line: "Teams, clients and staff parties" },
+];
+
+/** What a package can include. `from` is the first package that has it (0 is Play); the ones after it have it too. */
+export const included = [
+  { name: "All four ball games", from: 0 },
+  { name: "A host to run them", from: 0 },
+  { name: "Live scoreboard", from: 0 },
+  { name: "Lights, sound and karaoke", from: 1 },
+  { name: "Clips of your best shots", from: 1 },
+  { name: "Your logo on the screen", from: 2 },
+  { name: "A tournament with prizes", from: 2 },
 ];
 
 export const occasions = ["Birthday", "Wedding or sangeet", "Company party", "Brewery or venue night", "School or club event", "Something else"];
+
+/** The cards of "What's the occasion?". `occasion` is one of the names above. */
+export const parties = [
+  { occasion: "Brewery or venue night", name: "Brewery and venue nights", line: "People walk up, take a swing and stay for another round.", button: "Plan a venue night", photo: "occasion-venue", alt: "A man taking a hockey shot at the big screen on a brewery patio at night, with people cheering at the tables" },
+  { occasion: "Birthday", name: "Birthdays", line: "Games first, then a dance floor. You bring the cake.", button: "Plan a birthday", photo: "occasion-birthday", alt: "A girl kicking a football at the big screen while her family cheers, with a birthday cake on the table" },
+  { occasion: "Wedding or sangeet", name: "Weddings and sangeets", line: "Something to play while the photos are taken, and a floor for after dinner.", button: "Plan a wedding", photo: "occasion-wedding", alt: "A bride-to-be and groom dancing with family and friends under marigold garlands and a mirror ball" },
+  { occasion: "Company party", name: "Company parties", line: "Your logo on the screen, a small tournament, and nobody needs to be good at golf.", button: "Plan a company party", photo: "occasion-company", alt: "A woman finishing a golf swing while five colleagues clap" },
+];
+
+/** The dots of "Look inside". `from` is the picture (0 to 34, 17 is the front) that shows the thing best. */
+export const inside = {
+  games: [
+    { slug: "screen", name: "Screen", line: "Golf, cricket, hockey and soccer, all on one big screen.", from: 17 },
+    { slug: "turf", name: "Turf", line: "This is where you tee off, bat and shoot.", from: 12 },
+    { slug: "scores", name: "Scoreboard", line: "Your shot goes up as soon as you take it.", from: 7 },
+    { slug: "speakers", name: "Speakers", line: "Music while you play, and louder when the lights drop.", from: 6 },
+  ],
+  club: [
+    { slug: "ball", name: "Mirror ball", line: "It throws light over every wall when the music starts.", from: 20 },
+    { slug: "mic", name: "Microphone", line: "Karaoke, for anyone brave enough.", from: 21 },
+    { slug: "screen", name: "Screen", line: "The scores make way for a light show.", from: 9 },
+    { slug: "speakers", name: "Speakers", line: "They come with the room, so there is nothing else to rent.", from: 6 },
+  ],
+};
 
 export const questions = [
   { q: "What do you need from us?", a: "Flat ground, power nearby and a photo of the space. We tell you if it fits before you book." },
   { q: "What if it rains?", a: "We agree a backup with you before the day, such as a covered area or an indoor space." },
   { q: "Is it fun if I have never played?", a: "Yes. The host shows everyone how, and turns are short and easy to try." },
-  { q: "Can we play and dance at the same time?", a: "No. We put the balls, bats and clubs away first, then the lights and music start." },
-  { q: "Do you bring drinks?", a: "No. You or your venue look after food and drinks." },
   { q: "Where do you go?", a: `All over ${site.area}. If you are further out, ask us and we will tell you if we can make it.` },
 ];
 

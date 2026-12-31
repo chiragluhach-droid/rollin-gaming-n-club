@@ -7,7 +7,8 @@ import { site } from "@/lib/site";
 
 const links = [
   ["#games", "Games"],
-  ["#night", "Night"],
+  ["#inside", "Inside"],
+  ["#occasions", "Occasions"],
   ["#packages", "Packages"],
   ["#questions", "Good to know"],
 ];
@@ -35,7 +36,7 @@ export default function Header() {
           <a href="#main" aria-label={site.full}>
             <Logo className="h-[2.1rem] w-auto lg:h-10" />
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-9 text-[0.9375rem] font-medium md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-6 text-[0.9375rem] font-medium md:flex lg:gap-9">
             {links.map(([href, name]) => (
               <a key={href} href={href} className="underline decoration-transparent underline-offset-[6px] transition-colors hover:decoration-current">
                 {name}

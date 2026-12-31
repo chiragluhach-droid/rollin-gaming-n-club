@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Onest } from "next/font/google";
+import { Archivo, Onest, Unbounded } from "next/font/google";
 import Bar from "@/components/Bar";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const shout = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--shout", display: "swap" }); // the big words
+const shout = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--shout", display: "swap" }); // the hero's big line
+const display = Unbounded({ subsets: ["latin"], variable: "--display", display: "swap", preload: false });
 const text = Onest({ subsets: ["latin"], variable: "--text", display: "swap" });
 
 const title = `${site.full}: games by day, club by night`;
@@ -25,9 +26,9 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA" className={`${shout.variable} ${text.variable}`}>
+    <html lang="en-CA" className={`${shout.variable} ${display.variable} ${text.variable}`}>
       <body>
-        <a href="#main" className="sr-only z-50 bg-white px-5 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main" className="sr-only z-50 rounded-full bg-white px-5 py-3 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
         <Bar />

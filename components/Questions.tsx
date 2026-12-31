@@ -2,7 +2,7 @@ import { questions } from "@/lib/site";
 
 export default function Questions() {
   return (
-    <section id="questions" aria-labelledby="questions-title" className="wrap grid gap-8 py-16 sm:py-24 lg:grid-cols-[4fr_7fr] lg:gap-16 lg:py-32">
+    <section id="questions" aria-labelledby="questions-title" className="wrap grid gap-8 pb-16 sm:pb-24 lg:grid-cols-[4fr_7fr] lg:gap-16 lg:pb-32">
       <h2 id="questions-title" className="h2">
         Good to know
       </h2>

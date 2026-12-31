@@ -8,19 +8,27 @@ One page: games by day, club by night. Next.js. A light page with black bands; t
 ## Before it goes live (all in `lib/site.ts`)
 
 - `url`, `area`, `bar`: working values, check them. `url` needs the real address.
-- `packs`: the prices are suggestions, not real ones.
+- `packs`: the prices are suggestions, not real ones. `included` says what comes with which package.
 - `contact`: add a WhatsApp number or an email, and the booking form starts sending. Until then it sends nothing and says so.
-- `questions`: the rain, drinks and travel answers are promises to customers. Check each one.
+- `questions`: the rain and travel answers are promises to customers. Check each one.
 - `live`: set to `true` last. Until then Google is told to stay away.
 
 ## Pictures
 
-- `hero.jpg` in `public/photos`: the first picture of the hero film. `day-end.jpg`: the "we do the work" section.
-- The games: `name-tall.jpg` for phones, `name-wide.jpg` for everything else. Made in Blender by `scripts/tent/render.sh`
-  (it also makes outside views of an older tent, which the site no longer uses).
+- `hero.jpg` in `public/photos`: the first picture of the hero film. `day-end.jpg`: the "we do the work" section, which only laptops show.
+- The games: `play-golf-tall.jpg` (4 by 5) for phones, `play-golf-wide.jpg` (4 by 3) for everything else, and so on. Their
+  order and words are in `games` in `lib/site.ts`.
+- `occasion-*.jpg` (2 by 3): the cards of "What's the occasion?". Their order and words are in `parties` in `lib/site.ts`.
+- `scripts/tent` made pictures of an older tent. The site no longer uses them; the 3D room only shares its `common.py`.
 - `public/share.jpg` is the preview in WhatsApp and other apps. `public/brand/rollin-logo.svg` is the full logo.
 
 After adding or changing a picture: `npm run images`.
+
+## The 3D room
+
+"Look inside" shows a 3D model of the room (`scripts/room/room.py`, Blender 5). `scripts/room/render.sh` makes all its pictures
+again into `public/room`: single pictures for dragging, and films in which it turns by itself (`show` changes from games to club, the other two stay as they are), with the places of the dots in `lib/room.json`. The outside size, an example for now, is `W, D, H` at
+the top of `room.py`. The same file can also show the room among white model places (`fit`), which the site does not use.
 
 ## Hero film
 

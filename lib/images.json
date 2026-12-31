@@ -1,14 +1,18 @@
 {
- "/photos/club-tall.jpg": "18cdc1d4:1200",
- "/photos/club-wide.jpg": "70ecd562:1920",
- "/photos/cricket-tall.jpg": "68d0c50b:1200",
- "/photos/cricket-wide.jpg": "30ed2cc2:1920",
  "/photos/day-end.jpg": "b2d50702:1080",
- "/photos/golf-tall.jpg": "d1d6b89d:1200",
- "/photos/golf-wide.jpg": "fa614233:1920",
  "/photos/hero.jpg": "ca889fa4:1080",
- "/photos/hockey-tall.jpg": "fd2b7c21:1200",
- "/photos/hockey-wide.jpg": "d338c2c3:1920",
- "/photos/soccer-tall.jpg": "c73435c3:1200",
- "/photos/soccer-wide.jpg": "90b7099b:1920"
+ "/photos/occasion-birthday.jpg": "93d96a6b:1024",
+ "/photos/occasion-company.jpg": "ae1af566:1024",
+ "/photos/occasion-venue.jpg": "e73ac0de:1024",
+ "/photos/occasion-wedding.jpg": "59a4c6e7:1024",
+ "/photos/play-club-tall.jpg": "ca244e91:941",
+ "/photos/play-club-wide.jpg": "0f0d437d:941",
+ "/photos/play-cricket-tall.jpg": "e311b980:930",
+ "/photos/play-cricket-wide.jpg": "91a09983:1086",
+ "/photos/play-golf-tall.jpg": "9f2c7dd3:930",
+ "/photos/play-golf-wide.jpg": "4c8de476:1086",
+ "/photos/play-hockey-tall.jpg": "768cb818:930",
+ "/photos/play-hockey-wide.jpg": "cbb245b0:1086",
+ "/photos/play-soccer-tall.jpg": "2b273f9c:930",
+ "/photos/play-soccer-wide.jpg": "028ece69:1086"
 }

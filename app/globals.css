@@ -53,11 +53,10 @@
     @apply mx-auto w-full max-w-[90rem] px-5 sm:px-10 lg:px-16;
   }
   .h2 {
-    @apply text-balance text-[3.25rem] sm:text-6xl lg:text-[5.5rem];
+    @apply text-balance font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem];
   }
-  /* The voice of the page: the hero's big line, every heading, name and price. */
-  .shout,
-  .h2 {
+  /* The hero's big line, and the phone menu. */
+  .shout {
     font-family: var(--shout), system-ui, sans-serif;
     font-weight: 800;
     font-stretch: 88%;
@@ -69,7 +68,7 @@
     @apply text-pretty text-[1.0625rem] leading-relaxed text-quiet lg:text-lg lg:leading-relaxed;
   }
   .btn {
-    @apply inline-flex min-h-[3.25rem] select-none items-center justify-center bg-ink px-7 text-base font-bold text-page transition-[background-color,transform] duration-200 hover:bg-ink/80 active:scale-[0.98];
+    @apply inline-flex min-h-[3.25rem] select-none items-center justify-center rounded-full bg-ink px-7 text-base font-semibold text-page transition-[background-color,transform] duration-200 hover:bg-ink/80 active:scale-[0.98];
   }
   .btn-line {
     @apply bg-transparent text-ink ring-1 ring-inset ring-ink/45 hover:bg-ink/10;
@@ -80,7 +79,7 @@
     background: radial-gradient(closest-side at 32% 50%, rgb(122 60 200 / 0.55), transparent), radial-gradient(closest-side at 68% 55%, rgb(226 132 48 / 0.5), transparent);
   }
   .field {
-    @apply min-h-[3.5rem] w-full appearance-none rounded-none bg-white px-4 text-ink ring-1 ring-inset ring-ink/20 transition-shadow placeholder:text-ink/45 hover:ring-ink/45 focus:outline-none focus:ring-2 focus:ring-ink;
+    @apply min-h-[3.5rem] w-full appearance-none rounded-2xl bg-white px-4 text-ink ring-1 ring-inset ring-ink/20 transition-shadow placeholder:text-ink/45 hover:ring-ink/45 focus:outline-none focus:ring-2 focus:ring-ink;
   }
 }
 
@@ -126,21 +125,31 @@ dialog.sheet[open]::backdrop {
   }
 }
 
-/* A score that has just come in: the row lights up white and settles. */
-@media (prefers-reduced-motion: no-preference) {
-  .fresh {
-    animation: fresh 1.5s ease-out;
-  }
-  @keyframes fresh {
-    0%,
-    35% {
-      background: #fff;
-      color: #000;
-    }
-    100% {
-      background: transparent;
-    }
-  }
+/* The 3D room: its dots, and the line that turns it. */
+.dot[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+.turn {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(rgb(255 255 255 / 0.3) 0 0) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.turn::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  background: #fff;
+}
+.turn::-moz-range-thumb {
+  width: 2.75rem;
+  height: 1.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
 }
 
 details summary::-webkit-details-marker {
