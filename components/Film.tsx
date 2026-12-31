@@ -5,7 +5,8 @@ import Sources from "@/components/Sources";
 
 /**
  * A silent film that goes round over its first picture. The page and that picture load first, then the film. It shows only once it
- * really plays, rests when it is off the screen, and never shows a button. Phones get a smaller file, <name>-phone.
+ * really plays, rests when it is off the screen, and never shows a button. Phones get a small file, <name>-phone, and
+ * wider screens a sharper one, <name>-laptop.
  */
 export default function Film({ name, className = "" }: { name: string; className?: string }) {
   const film = useRef<HTMLVideoElement>(null);
@@ -40,7 +41,7 @@ export default function Film({ name, className = "" }: { name: string; className
   return (
     <video ref={film} onPlaying={() => setPlaying(true)} loop muted playsInline preload="none" disablePictureInPicture disableRemotePlayback aria-hidden tabIndex={-1} className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${playing ? "" : "opacity-0"} ${className}`}>
       <Sources src={`/video/${name}-phone`} media="(max-width: 639.98px)" />
-      <Sources src={`/video/${name}`} />
+      <Sources src={`/video/${name}-laptop`} />
     </video>
   );
 }
