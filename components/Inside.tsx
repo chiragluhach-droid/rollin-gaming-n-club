@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, X } from "lucide-react";
+import Sources from "@/components/Sources";
 import room from "@/lib/room.json";
 import { inside } from "@/lib/site";
 
@@ -46,6 +47,8 @@ export default function Inside() {
     way: 1, // which way it turned last
     held: false,
     film: null as Reel | null, // the film that is on
+    frozen: -1, // the picture that the film left behind when it stopped
+    refused: false, // the phone does not start films by itself
     chosen: false, // someone chose games or club, so it stays that way
     stop: false, // someone pressed pause
     back: false, // go on with the film as soon as the room is still
@@ -74,10 +77,11 @@ export default function Inside() {
     return im;
   }, []);
 
+  /** Every fourth picture is enough to begin with. The rest come when someone touches the room. */
   const load = useCallback(
-    (m: Mode) => {
-      const order = [...Array(COUNT).keys()].sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0));
-      for (const i of order) get(m, 720, i);
+    (m: Mode, all = false) => {
+      for (let i = 0; i < COUNT; i += 4) get(m, 720, i);
+      if (all) for (let i = 0; i < COUNT; i++) get(m, 720, i);
     },
     [get],
   );
@@ -92,10 +96,11 @@ export default function Inside() {
       const im = store.current[file(n.mode, size, k)];
       return im?.complete && im.naturalWidth ? im : null;
     };
-    // the sharp picture if it is there, or the closest small one
+    // the sharp picture if it is there, or what the film left, or the closest small one
     let im = has(1200, i) ?? has(720, i);
-    for (let d = 1; !im && d < COUNT; d++) im = has(720, i - d) ?? has(720, i + d);
-    if (im && n.shown !== im.src) {
+    const wait = n.film || (!im && n.frozen === i);
+    for (let d = 1; !im && !wait && d < COUNT; d++) im = has(720, i - d) ?? has(720, i + d);
+    if (im && !n.film && n.shown !== im.src) {
       if (c.width !== im.naturalWidth) {
         c.width = im.naturalWidth;
         c.height = im.naturalHeight;
@@ -130,6 +135,10 @@ export default function Inside() {
       const n = now.current;
       if (n.film) {
         const film = films.current[n.film]!;
+        if (!n.seen) {
+          loop.current = 0; // off the screen: the film rests
+          return;
+        }
         if (film.paused) film.play().catch(() => {}); // phones pause it when you go to another app
         const time = film.currentTime;
         const m = phase(time) < TURN / 2 ? "games" : "club";
@@ -188,12 +197,18 @@ export default function Inside() {
     clearTimeout(rest.current);
     n.ask++;
     n.back = false;
-    load(n.mode);
+    load(n.mode, true);
     if (n.film) {
-      const { currentTime } = films.current[n.film]!;
+      const film = films.current[n.film]!;
+      const { currentTime } = film;
       n.at = pictureAt(currentTime);
       n.way = phase(currentTime) < TURN / 2 ? 1 : -1;
       n.film = null;
+      n.frozen = Math.round(n.at);
+      n.shown = "";
+      const c = canvas.current!;
+      if (c.width < 720) Object.assign(c, { width: 720, height: 605 });
+      c.getContext("2d")!.drawImage(film, 0, 0, c.width, c.height);
       paint();
     }
     for (const film of Object.values(films.current)) {
@@ -240,10 +255,9 @@ export default function Inside() {
           film.currentTime = time;
         },
         (e: DOMException) => {
-          // a phone that saves power does not start films by itself: the play button does
+          // a phone that saves power does not start films by itself: the first tap anywhere does, as for the hero film
           if (ask !== n.ask || e.name === "AbortError") return;
-          n.stop = true;
-          setStopped(true);
+          n.refused = true;
           load(n.mode);
         },
       );
@@ -275,21 +289,37 @@ export default function Inside() {
     const on = new IntersectionObserver(
       ([e]) => {
         n.seen = e.isIntersecting;
-        if (n.seen) resume.current();
-        else if (n.ask) take();
+        if (!n.seen) {
+          clearTimeout(rest.current);
+          if (n.film) films.current[n.film]!.pause();
+          else {
+            n.ask++; // it may have been about to start
+            for (const film of Object.values(films.current)) film?.pause();
+          }
+        } else if (n.film) wake();
+        else resume.current();
       },
       { rootMargin: "250px" },
     );
     near.observe(box);
     on.observe(box);
+    const tap = () => {
+      if (!n.refused || !n.seen) return;
+      n.refused = false;
+      resume.current();
+    };
+    document.addEventListener("touchend", tap, { passive: true });
+    document.addEventListener("click", tap);
     return () => {
+      document.removeEventListener("touchend", tap);
+      document.removeEventListener("click", tap);
       near.disconnect();
       on.disconnect();
       clearTimeout(rest.current);
       cancelAnimationFrame(loop.current);
       loop.current = 0;
     };
-  }, [get, load, paint, take]);
+  }, [get, load, paint, wake]);
 
   const choose = (item: string | null) => {
     const n = now.current;
@@ -354,6 +384,7 @@ export default function Inside() {
           if ((e.target as HTMLElement).closest("button")) return;
           const n = now.current;
           drag.current = { x: e.clientX, t: e.timeStamp, on: true, moved: false };
+          load(n.mode, true);
           if (!n.film && !n.item) Object.assign(n, { to: null, speed: 0 });
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
@@ -391,7 +422,6 @@ export default function Inside() {
               ref={(el) => {
                 films.current[m] = el;
               }}
-              src={`/room/${m}.mp4`}
               muted
               loop
               playsInline
@@ -402,7 +432,9 @@ export default function Inside() {
               tabIndex={-1}
               style={{ opacity: 0 }}
               className="pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-200"
-            />
+            >
+              <Sources src={`/room/${m}`} />
+            </video>
           ))}
         </div>
         {inside[mode].map((x) => (
@@ -423,7 +455,8 @@ export default function Inside() {
 
       <div className="wrap max-w-[50rem]">
         <div className="mx-auto flex max-w-[24rem] items-center gap-3">
-          <button type="button" onClick={pause} aria-label={stopped ? "Let the room turn by itself" : "Stop the room turning by itself"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/15 transition-colors duration-200 hover:bg-white/25">
+          {/* only seen by people who use a keyboard */}
+          <button type="button" onClick={pause} aria-label={stopped ? "Let the room turn by itself" : "Stop the room turning by itself"} className="sr-only shrink-0 place-items-center rounded-full bg-white/15 focus-visible:not-sr-only focus-visible:grid focus-visible:h-11 focus-visible:w-11">
             {stopped ? <Play size={17} fill="currentColor" aria-hidden /> : <Pause size={17} fill="currentColor" aria-hidden />}
           </button>
           <label className="block flex-1">

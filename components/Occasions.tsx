@@ -36,7 +36,7 @@ export default function Occasions() {
           <li key={p.occasion} style={{ "--i": i } as React.CSSProperties} className="sticky top-[calc(4.25rem+var(--i)*0.625rem)] mb-5 last:mb-0 lg:top-[calc(6rem+var(--i)*0.875rem)]">
             <div className="on-dark relative isolate flex h-[min(76svh,38rem)] min-h-[30rem] origin-top flex-col justify-end overflow-hidden rounded-[2rem] bg-black sm:h-[min(74svh,42rem)] sm:justify-center lg:rounded-[2.5rem]">
               <div className="absolute inset-0 -z-10 sm:left-[44%]">
-                <Photo src={`/photos/${p.photo}.jpg`} alt={p.alt} sizes="(max-width: 639px) 96vw, 760px" className="object-[50%_14%]" />
+                <Photo src={`/photos/${p.photo}.jpg`} alt={p.alt} sizes="(max-width: 639px) 70vw, 760px" className="object-[50%_14%]" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,.78)_72%,rgba(0,0,0,.94))] sm:bg-[linear-gradient(90deg,#000,transparent_24%)]" />
               </div>
               <div className="p-6 sm:w-[50%] sm:p-10 lg:p-16">

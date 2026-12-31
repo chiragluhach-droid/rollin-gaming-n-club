@@ -13,6 +13,7 @@ const nextConfig = {
     const cache = (value) => [{ key: "Cache-Control", value }];
     return [
       { source: "/i/:path*", headers: cache("public, max-age=31536000, immutable") }, // names change with their contents
+      { source: "/room/:path*", headers: cache("public, max-age=86400, stale-while-revalidate=604800") },
       { source: "/video/:path*", headers: cache("public, max-age=86400, stale-while-revalidate=604800") },
       {
         source: "/(.*)",

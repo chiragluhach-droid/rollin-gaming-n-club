@@ -20,7 +20,7 @@ export default function Games() {
         {games.map((g) => (
           <li key={g.slug} className="w-[84%] shrink-0 snap-start">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem]">
-              <Shot name={`play-${g.slug}`} alt={g.alt} sizes="84vw" />
+              <Shot name={`play-${g.slug}`} alt={g.alt} sizes="66vw" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
               <h3 className="absolute bottom-5 left-5 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-white">{g.name}</h3>
             </div>

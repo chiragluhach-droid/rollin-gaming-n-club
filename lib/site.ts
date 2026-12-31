@@ -2,7 +2,7 @@
 export const site = {
   name: "Rollin",
   full: "Rollin Gaming & Party",
-  url: "https://rollin.example", // the real address goes here
+  url: "https://rollin-gilt.vercel.app", // change it when there is a domain
   area: "Metro Vancouver",
   /** The lines that drift past at the very top. */
   bar: ["Games by day, club by night", "Golf, cricket, hockey and soccer", "Set-up, host and pack-down included"],
@@ -14,7 +14,7 @@ export const site = {
 };
 
 /** The hero film: day turns to night and back, tall, 1080 by 1920. Its first picture is public/photos/hero.jpg. See README. */
-export const film = "hero-1";
+export const film = "hero-2";
 
 export type Game = { slug: "golf" | "cricket" | "hockey" | "soccer" | "club"; name: string; line: string; alt: string };
 

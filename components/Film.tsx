@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Sources from "@/components/Sources";
 
-/** A silent film that goes round over its first picture. It shows only once it really plays, and rests when it is off the screen. */
+/**
+ * A silent film that goes round over its first picture. The page and that picture load first, then the film. It shows only once it
+ * really plays, rests when it is off the screen, and never shows a button. Phones get a smaller file, <name>-phone.
+ */
 export default function Film({ name, className = "" }: { name: string; className?: string }) {
   const film = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -34,10 +38,9 @@ export default function Film({ name, className = "" }: { name: string; className
   }, []);
 
   return (
-    <video ref={film} onPlaying={() => setPlaying(true)} loop muted playsInline preload="auto" aria-hidden tabIndex={-1} className={`absolute inset-0 h-full w-full object-cover ${playing ? "" : "opacity-0"} ${className}`}>
-      <source src={`/video/${name}-av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-      <source src={`/video/${name}-hevc.mp4`} type='video/mp4; codecs="hvc1.1.6.L120.B0"' />
-      <source src={`/video/${name}.mp4`} type="video/mp4" />
+    <video ref={film} onPlaying={() => setPlaying(true)} loop muted playsInline preload="none" disablePictureInPicture disableRemotePlayback aria-hidden tabIndex={-1} className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${playing ? "" : "opacity-0"} ${className}`}>
+      <Sources src={`/video/${name}-phone`} media="(max-width: 639.98px)" />
+      <Sources src={`/video/${name}`} />
     </video>
   );
 }

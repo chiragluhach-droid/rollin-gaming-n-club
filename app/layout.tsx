@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Onest, Unbounded } from "next/font/google";
+import { Onest } from "next/font/google";
+import localFont from "next/font/local";
 import Bar from "@/components/Bar";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const shout = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--shout", display: "swap" }); // the hero's big line
-const display = Unbounded({ subsets: ["latin"], variable: "--display", display: "swap", preload: false });
+// Both are cut down to the weights and letters the site uses: Archivo 800 at width 88 (7 KB) and Unbounded 700 to 800.
+const shout = localFont({ src: "./fonts/archivo-shout.woff2", weight: "800", variable: "--shout", display: "swap" }); // the hero's big line
+const display = localFont({ src: "./fonts/unbounded-display.woff2", weight: "700 800", variable: "--display", display: "swap", preload: false });
 const text = Onest({ subsets: ["latin"], variable: "--text", display: "swap" });
 
 const title = `${site.full}: games by day, club by night`;
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "/" },
   robots: site.live ? undefined : { index: false, follow: false },
-  openGraph: { title, description: site.description, url: "/", siteName: site.full, type: "website", locale: "en_CA", images: [{ url: "/share.jpg", width: 1200, height: 630 }] },
+  openGraph: { title, description: site.description, url: "/", siteName: site.full, type: "website", locale: "en_CA", images: [{ url: "/share-2.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Let’s roll. Two friends playing golf in the Rollin room" }] },
   twitter: { card: "summary_large_image" },
 };
 

@@ -15,9 +15,9 @@ export default function Hero() {
       className="on-dark relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-black sm:max-h-none lg:min-h-[36rem]"
     >
       <div className="absolute inset-x-0 bottom-[8%] top-0 -z-20 lg:bottom-0 lg:left-auto lg:w-[64%]">
-        <Photo src="/photos/hero.jpg" alt="Friends playing golf on a big screen in a black pop-up room with a glowing Rollin sign" sizes="(max-width: 1023px) 100vw, 64vw" first className={place} />
+        <Photo src="/photos/hero.jpg" alt="Friends playing golf on a big screen in a black pop-up room with a glowing Rollin sign" sizes="(max-width: 639px) 70vw, (max-width: 1023px) 100vw, 64vw" first className={place} />
         <Film name={film} className={place} />
-        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,#000,rgba(0,0,0,.72)_14%,rgba(0,0,0,.2)_34%,transparent_48%)] lg:block" />
+        <div aria-hidden className="absolute inset-y-0 -left-px right-0 hidden bg-[linear-gradient(90deg,#000_2px,rgba(0,0,0,.72)_14%,rgba(0,0,0,.2)_34%,transparent_48%)] lg:block" />
       </div>
       {/* dark where the header and words sit, with a low violet and amber glow, the club's own lights, along the bottom */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.62),transparent_22%,transparent_42%,rgba(0,0,0,.52)_58%,rgba(0,0,0,.8)_72%,#000_92%)] lg:bg-[linear-gradient(180deg,rgba(0,0,0,.6),transparent_20%,transparent_70%,rgba(0,0,0,.6))]" />

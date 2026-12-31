@@ -20,7 +20,8 @@ One page: games by day, club by night. Next.js. A light page with black bands; t
   order and words are in `games` in `lib/site.ts`.
 - `occasion-*.jpg` (2 by 3): the cards of "What's the occasion?". Their order and words are in `parties` in `lib/site.ts`.
 - `scripts/tent` made pictures of an older tent. The site no longer uses them; the 3D room only shares its `common.py`.
-- `public/share.jpg` is the preview in WhatsApp and other apps. `public/brand/rollin-logo.svg` is the full logo.
+- `public/share-2.jpg` (1200 by 630, under 300 KB) is the preview in WhatsApp and other apps. Give a new one a new name in
+  `app/layout.tsx`, because WhatsApp remembers the old one. `public/brand/rollin-logo.svg` is the full logo.
 
 After adding or changing a picture: `npm run images`.
 
@@ -30,14 +31,25 @@ After adding or changing a picture: `npm run images`.
 again into `public/room`: single pictures for dragging, and films in which it turns by itself (`show` changes from games to club, the other two stay as they are), with the places of the dots in `lib/room.json`. The outside size, an example for now, is `W, D, H` at
 the top of `room.py`. The same file can also show the room among white model places (`fit`), which the site does not use.
 
+## Fonts
+
+`app/fonts` holds Archivo (one weight, basic letters, for the hero line and the phone menu) and Unbounded (700 to 800, for headings),
+cut down so they load fast. Both are under the SIL Open Font License. A letter outside English and French needs a new cut.
+
 ## Hero film
 
-One film, tall, 1080 by 1920, named in `film` in `lib/site.ts`, with three files in `public/video`. It is the golf clip and
-the party clip joined, fading back to the start so it goes round without a jump. For a new one:
+One film, tall, named in `film` in `lib/site.ts`, with six files in `public/video`: three formats for phones (`-phone`, 810 by
+1440) and three for wider screens (1080 by 1920). It is the golf clip and the party clip joined, fading back to the start so it
+goes round without a jump. The page and the first picture load before it, and it never shows a play or pause button. For a new one,
+from the best copy you have:
 
-    ffmpeg -i in.mp4 -an -c:v libsvtav1 -preset 6 -crf 38 -pix_fmt yuv420p -g 96 -movflags +faststart hero-2-av1.mp4
-    ffmpeg -i in.mp4 -an -c:v libx265 -crf 28 -pix_fmt yuv420p -tag:v hvc1 -movflags +faststart hero-2-hevc.mp4
-    ffmpeg -i in.mp4 -an -c:v libx264 -profile:v high -crf 25 -pix_fmt yuv420p -movflags +faststart hero-2.mp4
+    X="-an -pix_fmt yuv420p -g 96 -movflags +faststart"
+    ffmpeg -i in.mp4 -vf scale=810:1440 -c:v libsvtav1 -preset 4 -crf 53 $X hero-3-phone-av1.mp4
+    ffmpeg -i in.mp4 -vf scale=810:1440 -c:v libx265 -preset slow -crf 33 -tag:v hvc1 $X hero-3-phone-hevc.mp4
+    ffmpeg -i in.mp4 -vf scale=810:1440 -c:v libx264 -preset slow -crf 30 $X hero-3-phone.mp4
+    ffmpeg -i in.mp4 -c:v libsvtav1 -preset 5 -crf 53 $X hero-3-av1.mp4
+    ffmpeg -i in.mp4 -c:v libx265 -preset medium -crf 33.5 -tag:v hvc1 $X hero-3-hevc.mp4
+    ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 30.5 $X hero-3.mp4
     ffmpeg -i in.mp4 -frames:v 1 -q:v 2 ../photos/hero.jpg
 
 Give a changed film a new name, because browsers keep the old one for a day.

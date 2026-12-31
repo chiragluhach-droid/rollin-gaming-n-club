@@ -49,10 +49,13 @@ if __name__ == "__main__":
     n = len([f for f in os.listdir(src) if f.startswith("games-") and f.endswith("-soft.png")])
     room = {m: Between(lambda i, m=m: cv2.imread(f"{src}/{m}-{i:02d}-soft.png"), n) for m in ("games", "club") if what in (m, "show")}
     h, w = next(iter(room.values())).x.shape
+    look = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-g", "60", "-movflags", "+faststart"]
     pipe = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
-         "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-         "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-g", "60", "-movflags", "+faststart", f"{out}/{what}.mp4"], stdin=subprocess.PIPE)
+         "-filter_complex", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,split=3[a][b][c]",
+         "-map", "[a]", "-c:v", "libsvtav1", "-preset", "5", "-crf", "42", *look, f"{out}/{what}-av1.mp4",
+         "-map", "[b]", "-c:v", "libx265", "-preset", "slow", "-crf", "28", "-tag:v", "hvc1", "-x265-params", "log-level=error", *look, f"{out}/{what}-hevc.mp4",
+         "-map", "[c]", "-c:v", "libx264", "-preset", "slow", "-crf", "26", *look, f"{out}/{what}.mp4"], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     for k in range(T * FPS):
         t = k / FPS + LEAD  # LEAD to T + LEAD: the room is furthest to one side at 0 and T, to the other at T / 2
         at = MID - REACH * math.cos(2 * math.pi * t / T)
