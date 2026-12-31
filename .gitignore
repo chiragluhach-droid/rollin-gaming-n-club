@@ -1,0 +1,14 @@
+/node_modules
+/.next
+/out
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local
+.env
+.vercel
+*.tsbuildinfo
+next-env.d.ts# working files, made again by scripts/tent/render.sh
+/for-video
+/scripts/tent/screens
+__pycache__
